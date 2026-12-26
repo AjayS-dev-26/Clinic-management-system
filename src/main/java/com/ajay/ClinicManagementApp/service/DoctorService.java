@@ -26,6 +26,7 @@ public class DoctorService {
         doctor.setAge(createdDoc.age());
         doctor.setName(createdDoc.name());
         doctor.setSpecialization(createdDoc.specialization());
+        doctor.setEmail(createdDoc.email());
         doctor.setPhoneNumber(createdDoc.phoneNumber());
         doctor.setSecretLicenseNumber(createdDoc.secretLicenseNumber());
         doctor.setConsultationFees(createdDoc.consultationFees());
@@ -34,14 +35,14 @@ public class DoctorService {
         Doctor datadoc = doctorRepository.save(doctor);
 
         //giving response back to user
-        return new DoctorResponseDto(datadoc.getId(), datadoc.getName(), datadoc.getSpecialization(), datadoc.getPhoneNumber());
+        return new DoctorResponseDto(datadoc.getId(), datadoc.getName(), datadoc.getSpecialization(), datadoc.getEmail(), datadoc.getPhoneNumber());
     }
 
     // getting list of all doctors
     public List<DoctorResponseDto> getAllDoctors(){
         return doctorRepository.findAll()
                 .stream()
-                .map(doc -> new DoctorResponseDto(doc.getId(), doc.getName(), doc.getSpecialization(), doc.getPhoneNumber()))
+                .map(doc -> new DoctorResponseDto(doc.getId(), doc.getName(), doc.getSpecialization(),doc.getEmail(), doc.getPhoneNumber()))
                 .collect(Collectors.toList());
     }
 
@@ -51,7 +52,7 @@ public class DoctorService {
         Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("the following id does not exist"));
         // fetching doctor's data
-        return new DoctorResponseDto(doctor.getId(), doctor.getName(), doctor.getSpecialization(), doctor.getPhoneNumber());
+        return new DoctorResponseDto(doctor.getId(), doctor.getName(), doctor.getSpecialization(),doctor.getEmail(), doctor.getPhoneNumber());
     }
 
     // Editing doctor's information for normal employee
@@ -67,7 +68,7 @@ public class DoctorService {
         // pushing the new doctor info into the database, patching the data rather than put
         Doctor patchedDoc = doctorRepository.save(doctor);
 
-        return new DoctorResponseDto(patchedDoc.getId(), patchedDoc.getName(),patchedDoc.getSpecialization(),patchedDoc.getPhoneNumber());
+        return new DoctorResponseDto(patchedDoc.getId(), patchedDoc.getName(),patchedDoc.getSpecialization(), patchedDoc.getEmail(), patchedDoc.getPhoneNumber());
     }
 
     public String deleteDoctor(Long id){

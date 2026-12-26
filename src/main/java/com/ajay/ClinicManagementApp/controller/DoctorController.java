@@ -4,6 +4,7 @@ import com.ajay.ClinicManagementApp.dto.DoctorAdminDto;
 import com.ajay.ClinicManagementApp.dto.DoctorRequestDto;
 import com.ajay.ClinicManagementApp.dto.DoctorResponseDto;
 import com.ajay.ClinicManagementApp.service.DoctorService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +18,7 @@ public class DoctorController {
     private final DoctorService doctorService;
 
     @PostMapping("/createDoctor")
-    public DoctorResponseDto createDoctor(@RequestBody DoctorAdminDto doctorAdminDto){
+    public DoctorResponseDto createDoctor(@Valid @RequestBody DoctorAdminDto doctorAdminDto){
         return doctorService.createDoctor(doctorAdminDto);
     }
 

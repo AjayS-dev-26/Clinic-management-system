@@ -3,6 +3,7 @@ package com.ajay.ClinicManagementApp.controller;
 import com.ajay.ClinicManagementApp.dto.PatientRequestDto;
 import com.ajay.ClinicManagementApp.dto.PatientResponseDto;
 import com.ajay.ClinicManagementApp.service.PatientService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +17,7 @@ public class PatientController {
     private final PatientService patientService;
 
     @PostMapping("/createPatient")
-    public PatientResponseDto createPatient(@RequestBody PatientRequestDto requestDto){
+    public PatientResponseDto createPatient(@Valid @RequestBody PatientRequestDto requestDto){
         return patientService.createPatient(requestDto);
     }
 

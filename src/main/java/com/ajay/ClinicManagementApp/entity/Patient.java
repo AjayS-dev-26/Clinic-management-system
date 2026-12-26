@@ -17,6 +17,8 @@ public class Patient {
     private Long id;
     private String name;
     private Integer age;
+    @Column(unique = true)
+    private  String email;
     private String phoneNumber;
     private String sickness;
     private String symptom;

@@ -21,6 +21,7 @@ public class PatientService {
 
         patient.setName(patientRequestDto.name());
         patient.setAge(patientRequestDto.age());
+        patient.setEmail(patientRequestDto.email());
         patient.setPhoneNumber(patientRequestDto.phoneNumber());
         patient.setSickness(patientRequestDto.sickness());
         patient.setSymptom(patientRequestDto.symptom());
@@ -30,7 +31,7 @@ public class PatientService {
 
         // retrieving patient from sql
         return new PatientResponseDto(createdPatient.getId(),createdPatient.getName(),
-                createdPatient.getAge(), createdPatient.getPhoneNumber(),
+                createdPatient.getAge(), createdPatient.getEmail(), createdPatient.getPhoneNumber(),
                 createdPatient.getSickness(), createdPatient.getSymptom());
 
     }
@@ -41,7 +42,7 @@ public class PatientService {
         return patientRepository.findAll()
                 .stream()
                 .map(patient -> new PatientResponseDto(patient.getId(), patient.getName(), patient.getAge(),
-                        patient.getPhoneNumber(), patient.getSickness(), patient.getSymptom()))
+                       patient.getEmail(), patient.getPhoneNumber(), patient.getSickness(), patient.getSymptom()))
                 .toList();
     }
 
@@ -52,7 +53,7 @@ public class PatientService {
                 .orElseThrow(()-> new RuntimeException("the patient with following id does not exist"));
 
         return new PatientResponseDto(createdPatient.getId(),createdPatient.getName(),
-                createdPatient.getAge(), createdPatient.getPhoneNumber(),
+                createdPatient.getAge(), createdPatient.getEmail(), createdPatient.getPhoneNumber(),
                 createdPatient.getSickness(), createdPatient.getSymptom());
     }
 
@@ -64,6 +65,7 @@ public class PatientService {
 
         patient.setName(patientRequestDto.name());
         patient.setAge(patientRequestDto.age());
+        patient.setEmail(patientRequestDto.email());
         patient.setPhoneNumber(patientRequestDto.phoneNumber());
         patient.setSickness(patientRequestDto.sickness());
         patient.setSymptom(patientRequestDto.symptom());
@@ -73,7 +75,8 @@ public class PatientService {
 
         // returning patientResponseDTO
 
-        return new PatientResponseDto(updatedPatient.getId(), updatedPatient.getName(), updatedPatient.getAge(), updatedPatient.getPhoneNumber(),
+        return new PatientResponseDto(updatedPatient.getId(), updatedPatient.getName(), updatedPatient.getAge(),
+                updatedPatient.getEmail(), updatedPatient.getPhoneNumber(),
                 updatedPatient.getSickness(), updatedPatient.getSymptom());
     }
 
