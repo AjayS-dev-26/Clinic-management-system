@@ -3,6 +3,7 @@ package com.ajay.ClinicManagementApp.service;
 import com.ajay.ClinicManagementApp.dto.PatientRequestDto;
 import com.ajay.ClinicManagementApp.dto.PatientResponseDto;
 import com.ajay.ClinicManagementApp.entity.Patient;
+import com.ajay.ClinicManagementApp.exception.ResourceNotFoundException;
 import com.ajay.ClinicManagementApp.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -50,7 +51,7 @@ public class PatientService {
     //get patient by id
     public PatientResponseDto getPatientById(Long id){
         Patient createdPatient = patientRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("the patient with following id does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Patient not found with id: "+id));
 
         return new PatientResponseDto(createdPatient.getId(),createdPatient.getName(),
                 createdPatient.getAge(), createdPatient.getEmail(), createdPatient.getPhoneNumber(),
@@ -61,7 +62,7 @@ public class PatientService {
 
     public PatientResponseDto patchPatientDetails(Long id, PatientRequestDto patientRequestDto){
         Patient patient = patientRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("the patient with following id does not exist"));
+                .orElseThrow(()->new ResourceNotFoundException("Patient not found with id: "+id));
 
         patient.setName(patientRequestDto.name());
         patient.setAge(patientRequestDto.age());

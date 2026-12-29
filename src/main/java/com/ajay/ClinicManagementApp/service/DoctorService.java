@@ -5,6 +5,7 @@ import com.ajay.ClinicManagementApp.dto.DoctorAdminDto;
 import com.ajay.ClinicManagementApp.dto.DoctorRequestDto;
 import com.ajay.ClinicManagementApp.dto.DoctorResponseDto;
 import com.ajay.ClinicManagementApp.entity.Doctor;
+import com.ajay.ClinicManagementApp.exception.ResourceNotFoundException;
 import com.ajay.ClinicManagementApp.repository.DoctorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -50,7 +51,7 @@ public class DoctorService {
     public DoctorResponseDto getDoctorById(long id){
         //fetching doctor's id in database
         Doctor doctor = doctorRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("the following id does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Doctor not found with id: "+id));
         // fetching doctor's data
         return new DoctorResponseDto(doctor.getId(), doctor.getName(), doctor.getSpecialization(),doctor.getEmail(), doctor.getPhoneNumber());
     }
@@ -59,7 +60,7 @@ public class DoctorService {
     public DoctorResponseDto editDoctor(Long id, DoctorRequestDto doctorRequestDto){
         // finding doctor's id in the database
         Doctor doctor = doctorRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("the id is not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Doctor not found with id: "+id));
         // making a new doctor entity
         doctor.setName(doctorRequestDto.name());
         doctor.setSpecialization(doctorRequestDto.specialization());
@@ -73,7 +74,7 @@ public class DoctorService {
 
     public String deleteDoctor(Long id){
         // finding the doctor via id
-        Doctor doctor = doctorRepository.findById(id).orElseThrow(()-> new RuntimeException("Doctor not found"));
+        Doctor doctor = doctorRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Doctor not found with id: "+id));
          doctorRepository.deleteById(id);
         return "doctor with the id:"+id+" is deleted";
     }

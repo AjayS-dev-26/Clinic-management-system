@@ -6,6 +6,7 @@ import com.ajay.ClinicManagementApp.entity.Appointment;
 import com.ajay.ClinicManagementApp.entity.Doctor;
 import com.ajay.ClinicManagementApp.entity.Patient;
 import com.ajay.ClinicManagementApp.enums.AppointmentStatus;
+import com.ajay.ClinicManagementApp.exception.ResourceNotFoundException;
 import com.ajay.ClinicManagementApp.repository.AppointmentRepository;
 import com.ajay.ClinicManagementApp.repository.DoctorRepository;
 import com.ajay.ClinicManagementApp.repository.PatientRepository;
@@ -40,10 +41,10 @@ public class AppointmentService {
 
     public AppointmentResponseDto createAppointment(AppointmentRequestDto requestDto){
         Doctor doctor = doctorRepository.findById(requestDto.doctorId())
-                .orElseThrow(()-> new RuntimeException("the doctor with following id does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Doctor not found with id: "+requestDto.doctorId()));
 
         Patient patient = patientRepository.findById(requestDto.patientId())
-                .orElseThrow(()-> new RuntimeException("the patient with following id does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Patient not found with id: "+requestDto.patientId()));
 
         Appointment appointment = new Appointment();
 
@@ -68,7 +69,7 @@ public class AppointmentService {
 
     public AppointmentResponseDto getAppointmentById(Long id){
         Appointment appointment = appointmentRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("the following appointment does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Appointment not found with id: "+id));
         return toResponseDto(appointment);
     }
 
@@ -84,7 +85,7 @@ public class AppointmentService {
 
     public String cancelAppointment(Long id){
         Appointment appointment = appointmentRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("the following appointment does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Appointment not found with id: "+id));
                appointment.setAppointmentStatus(AppointmentStatus.CANCELLED);
 
                appointmentRepository.save(appointment);
@@ -93,7 +94,7 @@ public class AppointmentService {
 
     public String deleteAppointment(Long id){
         Appointment appointment = appointmentRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("the following appointment does not exist"));
+                .orElseThrow(()-> new ResourceNotFoundException("Appointment not found with id: "+id));
         appointmentRepository.deleteById(id);
         return "The following appointment is cancelled";
     }
